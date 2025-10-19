@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form target="_blank" method="POST" action="gestionale.php">
+        <label for="nome">Nome</label>
+            <input type="text" name="nome" id="nome" required><br>
+
+        <label for="cognome">Cognome</label>
+            <input type="text" name="cognome" id="cognome" required><br><br>
+
+        <label for="nTavolo">Numero del tavolo</label><br>
+            <select name="nTavolo" id="nTavolo" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select><br><br>
+
+        <label for="orario">Orario</label><br>
+            <input type="time" name="orario" id="orario" required><br><br>
+
+        <label for="evNote">Eventuali note</label><br>
+            <textarea name="evNote" id="evNote"></textarea><br><br>
+
+
+        <label for="menu">Menu:</label><br>
+            <label for="antipasto">antipasto</label>
+                <input type="checkbox" name="menu[]" id="antipasto" value="antipasto"><br>
+
+            <label for="primo">primo</label>
+                <input type="checkbox" name="menu[]" id="primo" value="primo"><br>
+
+            <label for="secondo">secondo</label>
+                <input type="checkbox" name="menu[]" id="secondo" value="secondo"><br><br>
+
+
+        <label for="parcheggio">Parcheggio:</label><br>
+        <label for="parcheggioCustodito">Parcheggio Custodito</label>
+            <input type="radio" name="parcheggio" id="parcheggioCustodito" value="parcheggioCustodito"><br>
+
+        <label for="parcheggioNonCustodito">Parcheggio Non Custodito</label>
+            <input type="radio" name="parcheggio" id="parcheggioNonCustodito" value="parcheggioNonCustodito"><br>
+
+        <label for="noParcheggio">No Parcheggio</label>
+            <input type="radio" name="parcheggio" id="noParcheggio" value="noParcheggio" checked><br><br>
+
+        <input type="submit" value="Submit" id="submitBtn">
+    </form>
+
+    <script>
+        //controllo checkbox
+        document.getElementById('submitBtn').addEventListener('click', function(event) {
+            const antipasto = document.getElementById('antipasto').checked;
+            const primo = document.getElementById('primo').checked;
+            const secondo = document.getElementById('secondo').checked;
+
+            if (!antipasto && !primo && !secondo) {
+                alert('Errore: Devi selezionare almeno un piatto dal menu.');
+                event.preventDefault(); // Impedisce l'invio del form
+                return;
+            }
+
+            if (antipasto && !primo && !secondo) {
+                alert('Errore: Non puoi selezionare solo l\'antipasto.');
+                event.preventDefault(); // Impedisce l'invio del form
+                return;
+            }
+        });
+        
+    </script>
+</body>
+</html>
